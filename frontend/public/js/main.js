@@ -204,7 +204,49 @@
   }
 
   /* ---------------------------------------------------------------
-     11. Current year in footer
+     11. Lead-capture form -> WhatsApp hand-off
+  --------------------------------------------------------------- */
+  var leadForm = document.querySelector('[data-lead-form]');
+  if (leadForm) {
+    var nameEl = leadForm.querySelector('[name="name"]');
+    var phoneEl = leadForm.querySelector('[name="phone"]');
+    var concernEl = leadForm.querySelector('[name="concern"]');
+
+    function setInvalid(el, bad) {
+      var field = el.closest('.book__field');
+      if (field) field.classList.toggle('is-invalid', bad);
+    }
+    [nameEl, phoneEl].forEach(function (el) {
+      el.addEventListener('input', function () { setInvalid(el, false); });
+    });
+
+    leadForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var name = nameEl.value.trim();
+      var phoneRaw = phoneEl.value.trim();
+      var phoneDigits = phoneRaw.replace(/\D/g, '');
+      var okName = name.length >= 2;
+      var okPhone = phoneDigits.length >= 10 && phoneDigits.length <= 13;
+      setInvalid(nameEl, !okName);
+      setInvalid(phoneEl, !okPhone);
+      if (!okName || !okPhone) { (okName ? phoneEl : nameEl).focus(); return; }
+
+      var concern = concernEl.value || 'General consultation';
+      var msg =
+        'Hello DERMATREATZ, I would like to book an appointment.\n\n' +
+        'Name: ' + name + '\n' +
+        'Phone: ' + phoneRaw + '\n' +
+        'Concern: ' + concern;
+      var url = 'https://wa.me/918087138179?text=' + encodeURIComponent(msg);
+
+      if (window.trackLead) window.trackLead('lead_form_submit', { lead: true, location: 'book_form' });
+      window.open(url, '_blank');
+      setTimeout(function () { window.location.href = '/thank-you.html'; }, 500);
+    });
+  }
+
+  /* ---------------------------------------------------------------
+     12. Current year in footer
   --------------------------------------------------------------- */
   var yr = document.querySelector('[data-year]');
   if (yr) yr.textContent = new Date().getFullYear();

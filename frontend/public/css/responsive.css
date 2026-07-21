@@ -24,6 +24,8 @@
   .doctor__grid { grid-template-columns: 1fr; gap: 44px; }
   .doctor__visual { max-width: 440px; margin-inline: auto; }
 
+  .book__grid { grid-template-columns: 1fr; gap: 40px; }
+
   .treatments__grid { grid-template-columns: repeat(2, 1fr); }
   .testi__card { grid-template-columns: 1fr; gap: 26px; }
   .testi__item:nth-child(n+2) { display: none; }
