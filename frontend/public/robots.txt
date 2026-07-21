@@ -3,4 +3,4 @@ Allow: /
 
 Disallow: /404.html
 
-Sitemap: https://dermatreatz.com/sitemap.xml
+Sitemap: https://dermatreatzclinic.com/sitemap.xml
