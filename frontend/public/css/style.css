@@ -38,6 +38,10 @@ ul { margin: 0; padding: 0; list-style: none; }
 
 ::selection { background: var(--color-gold); color: var(--color-black); }
 
+/* Contain any horizontal overflow on narrow screens without creating a
+   scroll container (safe on non-root blocks; keeps vertical page scroll). */
+main, footer { overflow-x: clip; }
+
 :focus-visible {
   outline: 2px solid var(--color-gold-deep);
   outline-offset: 3px;
